@@ -1,0 +1,48 @@
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: rabbitmq_async_rag
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
+
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    volumes:
+      - rabbitmq-lib:/var/lib/rabbitmq/
+      - rabbitmq-log:/var/log/rabbitmq
+  
+  pg_vector:
+    image: pgvector/pgvector:pg16
+    container_name: pg_vector_async_rag
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${PG_VECTOR_USER}
+      POSTGRES_DB: ${PG_VECTOR_DB}
+      POSTGRES_PASSWORD: ${PG_VECTOR_PASSWORD}
+    volumes:
+      - pg-vector-data:/var/lib/postgresql/data
+    
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_VECTOR_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+volumes:
+  rabbitmq-lib:
+    driver: local
+  rabbitmq-log:
+    driver: local
+  pg-vector-data:
+
+
