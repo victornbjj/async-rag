@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/${PG_VECTOR_DB}
+    username: ${PG_VECTOR_USER}
+    password: ${PG_VECTOR_PASSWORD}
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: ${RABBITMQ_USER}
+    password: ${RABBITMQ_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
