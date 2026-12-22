@@ -11,6 +11,7 @@ spring:
     username: ${RABBITMQ_USER}
     password: ${RABBITMQ_PASSWORD}
   jpa:
+    show-sql: false
+    open-in-view: false
     hibernate:
       ddl-auto: validate
-
