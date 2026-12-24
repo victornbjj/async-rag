@@ -20,7 +20,7 @@ public class LocalStorage implements Storage{
     }
 
     @Override
-    public String salvarArquivo(byte[] conteudo, String novoNome) throws IOException {
+    public String salvarArquivo(byte[] conteudo, String novoNome) {
       try{
           Files.createDirectories(caminhoPasta);
           Path destino = caminhoPasta.resolve(novoNome);

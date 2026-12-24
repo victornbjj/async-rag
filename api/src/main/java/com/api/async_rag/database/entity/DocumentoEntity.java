@@ -2,15 +2,15 @@ package com.api.async_rag.database.entity;
 
 import com.api.async_rag.enums.Status;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.NoArgsConstructor;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
 @Table(name = "documentos")
+@Getter
+@Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
